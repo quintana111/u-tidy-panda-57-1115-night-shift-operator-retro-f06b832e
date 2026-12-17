@@ -145,14 +145,16 @@ def arc_text(text, radius, center_deg, scale, color):
         # bottom arc: run left-to-right so the text reads correctly
         # (glyph tops still point radially outward = downward)
         step = -step
+    # Bottom arc reads upright: glyph tops point toward the patch centre,
+    # so its rotation flips sign versus the outward-facing top arc.
+    upright_bottom = center_deg == 90
     start = center_deg - step * (len(text) - 1) / 2
     for i, ch in enumerate(text):
         phi = math.radians(start + i * step)
         cx = 512 + radius * math.cos(phi)
         cy = 512 + radius * math.sin(phi)
-        # glyph "up" must point radially outward -> rotation = phi + 90 deg
-        draw_glyph(int(cx), int(cy), ch, scale, color,
-                   angle_deg=math.degrees(phi) + 90)
+        rot = math.degrees(phi) - 90 if upright_bottom else math.degrees(phi) + 90
+        draw_glyph(int(cx), int(cy), ch, scale, color, angle_deg=rot)
 
 # ---------------------------------------------------------------- patch
 CX, CY = 512, 512
