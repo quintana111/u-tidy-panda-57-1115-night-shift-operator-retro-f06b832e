@@ -202,8 +202,8 @@ line(452, 540, 572, 540, NAVY, 4)
 tilt = math.radians(-24)
 RX, RY = 336, 116
 prev = None
-for k in range(361):
-    a = math.radians(k)
+for k in range(1441):
+    a = math.radians(k * 0.25)
     x = RX * math.cos(a)
     y = RY * math.sin(a)
     xr = x * math.cos(tilt) - y * math.sin(tilt)
